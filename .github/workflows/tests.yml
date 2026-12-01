@@ -46,7 +46,7 @@ jobs:
           poetry build -v
 
   black-formatting:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -54,7 +54,7 @@ jobs:
         uses: psf/black@stable
 
   security:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
       - name: Set up Python 3.13
@@ -70,7 +70,7 @@ jobs:
           poetry run bandit -r pypuppetdb
 
   build-docs:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
       - name: Set up Python 3.13
@@ -93,7 +93,7 @@ jobs:
       - black-formatting
       - security
       - build-docs
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     name: Test suite
     steps:
       - name: Decide whether the needed jobs succeeded or failed
