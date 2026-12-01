@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "pypuppetdb"
-version = "3.2.0"
+version = "4.0.0"
 description = "Library for working with the PuppetDB REST API."
 authors = ["Vox Pupuli <voxpupuli@groups.io>"]
 license = "Apache-2.0"
