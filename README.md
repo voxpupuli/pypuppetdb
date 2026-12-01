@@ -1,8 +1,8 @@
 # pypuppetdb
 
-[![PyPi Version](https://img.shields.io/pypi/v/pypuppetdb)](https://pypi.org/project/pypuppetdb/)
+[![PyPI Version](https://img.shields.io/pypi/v/pypuppetdb)](https://pypi.org/project/pypuppetdb/)
 [![PyPI - Python Version](https://img.shields.io/pypi/pyversions/pypuppetdb)](https://pypi.org/project/pypuppetdb/)
-[![PyPi Downloads](https://img.shields.io/pypi/dm/pypuppetdb)](https://pypi.org/project/pypuppetdb/)
+[![PyPI Downloads](https://img.shields.io/pypi/dm/pypuppetdb)](https://pypi.org/project/pypuppetdb/)
 ![Tests Status](https://github.com/voxpupuli/pypuppetdb/workflows/tests%20(unit)/badge.svg)
 [![codecov](https://codecov.io/gh/voxpupuli/pypuppetdb/branch/master/graph/badge.svg?token=mOOj805A15)](https://codecov.io/gh/voxpupuli/pypuppetdb)
 [![Documentation Status](https://readthedocs.org/projects/pypuppetdb/badge/?version=latest)](https://pypuppetdb.readthedocs.io/en/latest/?badge=latest)
@@ -15,9 +15,13 @@ PuppetDB.
 ## Requirements
 
 * PuppetDB 5.2 or newer
-* Python 3.7-3.11
+* Python 3.12 or newer
 
 (For support of the older PuppetDB or Python versions please check previous library version.)
+
+## Python support
+
+pypuppetdb supports Python 3.12 and newer, and CI tests every supported version. Versions are dropped when CPython marks them end-of-life; Python 3.9 and 3.10 are end-of-life and were dropped in 4.0.0. Use pypuppetdb 3.2.0 on Python 3.7-3.11.
 
 ## Installation
 
@@ -49,10 +53,11 @@ This project is licensed under the [Apache v2.0 License](https://github.com/voxp
 ## Making a new release
 
 * set a GitHub token as environment variable: `export CHANGELOG_GITHUB_TOKEN=github_pat_...`
-* Install changelog generator dependencies: `bundle config set --local with release; bundle install; bundle update`
+* Install changelog generator dependencies: `bundle config set --local with release; bundle install`
 * Set a new version in `pyproject.toml`
 * run `bundle exec rake changelog`
 * Read the diff in CHANGELOG.md, maybe adjust the version and run the generator again, open a PR
+* Rebase on `master` and run `bundle exec rake changelog` again right before merging, so dependency updates merged in the meantime are included
 * Get a review, merge it
-* Create a matching tag for the new version, with a leading `v`, push the tag
-* CI will publish to pypi and to Dockerhub
+* Create a matching tag for the new version, without a `v` prefix, push the tag
+* CI will publish to PyPI
