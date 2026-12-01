@@ -14,14 +14,13 @@ permissions:
 jobs:
   test:
 
-    # move to 26.04 once we drop Python 3.9
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
 
     strategy:
       fail-fast: false
       max-parallel: 5
       matrix:
-        python-version: [3.12, 3.13]
+        python-version: [3.12, 3.13, 3.14]
 
     steps:
       - uses: actions/checkout@v7
