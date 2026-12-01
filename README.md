@@ -45,3 +45,14 @@ Please see the [contribution guide here](https://github.com/voxpupuli/pypuppetdb
 ## License
 
 This project is licensed under the [Apache v2.0 License](https://github.com/voxpupuli/pypuppetdb/blob/master/LICENSE).
+
+## Making a new release
+
+* set a GitHub token as environment variable: `export CHANGELOG_GITHUB_TOKEN=github_pat_...`
+* Install changelog generator dependencies: `bundle config set --local with release; bundle install; bundle update`
+* Set a new version in `pyproject.toml`
+* run `bundle exec rake changelog`
+* Read the diff in CHANGELOG.md, maybe adjust the version and run the generator again, open a PR
+* Get a review, merge it
+* Create a matching tag for the new version, with a leading `v`, push the tag
+* CI will publish to pypi and to Dockerhub
