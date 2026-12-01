@@ -24,16 +24,11 @@ Pope](https://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html).
 
 ## Preparing local development environment
 
+Install [Poetry](https://python-poetry.org/docs/#installation), then install the
+project and its test dependencies:
+
 ```bash
-# Create a Python 3 virtualenv and activate it
-virtualenv -p python3 .venv
-. .venv/bin/activate
-# Get the up to date base packages
-pip install --upgrade wheel setuptools
-# Install the module in a development mode
-python setup.py develop
-# Install/update test dependencies
-pip install --upgrade -r requirements-test.txt
+poetry install --with test
 ```
 
 ## Tests
@@ -46,10 +41,10 @@ do this to run the tests:
 
 ```bash
 # Unit tests, with PEP8 and mypy (static typing) checks
-mypy --install-types --non-interactive pypuppetdb/ tests/
-pytest --flake8 --strict-markers --mypy pypuppetdb tests
+poetry run mypy --install-types --non-interactive pypuppetdb/ tests/
+poetry run pytest --flake8 --strict-markers --mypy pypuppetdb tests
 # Security linter
-bandit -r pypuppetdb
+poetry run bandit -r pypuppetdb
 ```
 
 If the tests pass, you're golden. If not we'll have to figure out why
@@ -67,10 +62,9 @@ here](https://pypuppetdb.readthedocs.org/en/latest/).
 You can build the documentation locally by doing:
 
 ```bash
-# Activate the virtualenv used for the app development
-pip install --upgrade -r docs/requirements.txt
+poetry install --with docs
 cd docs
-make html
+poetry run make html
 ```
 
 ## Preparing a release
