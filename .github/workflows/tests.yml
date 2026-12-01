@@ -1,3 +1,4 @@
+---
 name: tests (unit)
 
 on:
@@ -13,9 +14,11 @@ permissions:
 jobs:
   test:
 
-    runs-on: ubuntu-latest
+    # move to 26.04 once we drop Python 3.9
+    runs-on: ubuntu-24.04
 
     strategy:
+      fail-fast: false
       max-parallel: 5
       matrix:
         python-version: [3.9, '3.10', 3.11, 3.12, 3.13]
@@ -43,7 +46,7 @@ jobs:
           poetry build -v
 
   black-formatting:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -51,7 +54,7 @@ jobs:
         uses: psf/black@stable
 
   security:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
       - name: Set up Python 3.13
@@ -67,7 +70,7 @@ jobs:
           poetry run bandit -r pypuppetdb
 
   build-docs:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
       - name: Set up Python 3.13
@@ -90,7 +93,7 @@ jobs:
       - black-formatting
       - security
       - build-docs
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     name: Test suite
     steps:
       - name: Decide whether the needed jobs succeeded or failed
