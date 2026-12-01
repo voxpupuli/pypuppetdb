@@ -14,7 +14,8 @@ permissions:
 jobs:
   test:
 
-    runs-on: ubuntu-latest
+    # move to 26.04 once we drop Python 3.9
+    runs-on: ubuntu-24.04
 
     strategy:
       fail-fast: false
