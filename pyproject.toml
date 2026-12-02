@@ -34,7 +34,7 @@ httpretty = "^1.1.4"
 
 
 [tool.poetry.group.docs.dependencies]
-alabaster = "^0.7"
+alabaster = ">=0.7,<1.1"
 babel = "^2.16.0"
 certifi = ">=2024.8.30,<2027.0.0"
 requests = "^2.32.3"
